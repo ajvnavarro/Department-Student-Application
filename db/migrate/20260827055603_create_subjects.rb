@@ -1,4 +1,4 @@
-class CreateSubjects < ActiveRecord::Migration[8.0]
+class CreateSubjects < ActiveRecord::Migration[8.1]
   def change
     create_table :subjects do |t|
       t.string :name

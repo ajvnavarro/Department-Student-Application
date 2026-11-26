@@ -1,12 +1,13 @@
-<div id="<%= dom_id department %>">
-  <p>
-    <strong>Name:</strong>
-    <%= department.name %>
-  </p>
+<dl class="row mb-0" id="<%= dom_id department %>">
+  <dt class="col-5 text-muted fw-normal">Name</dt>
+  <dd class="col-7 fw-semibold"><%= department.name %></dd>
 
-  <p>
-    <strong>Location:</strong>
-    <%= department.location %>
-  </p>
+  <dt class="col-5 text-muted fw-normal">Location</dt>
+  <dd class="col-7"><%= department.location %></dd>
 
-</div>
+  <dt class="col-5 text-muted fw-normal">Students</dt>
+  <dd class="col-7"><%= department.students_count %></dd>
+
+  <dt class="col-5 text-muted fw-normal">Teachers</dt>
+  <dd class="col-7 mb-0"><%= department.teachers_count %></dd>
+</dl>

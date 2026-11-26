@@ -1,12 +1,17 @@
-<% content_for :title, "Editing laboratory" %>
+<% content_for :title, "Editing #{@laboratory.name}" %>
 
-<h1>Editing laboratory</h1>
+<div class="mb-4">
+  <h1 class="mb-1">Editing Laboratory</h1>
+  <p class="text-muted mb-0"><%= @laboratory.name %></p>
+</div>
 
-<%= render "form", laboratory: @laboratory %>
+<div class="card" style="max-width: 560px;">
+  <div class="card-body">
+    <%= render "form", laboratory: @laboratory %>
+  </div>
+</div>
 
-<br>
-
-<div>
-  <%= link_to "Show this laboratory", @laboratory %> |
-  <%= link_to "Back to laboratories", laboratories_path %>
+<div class="d-flex gap-3 mt-3">
+  <%= link_to "Show this laboratory", @laboratory, class: "btn btn-sm btn-secondary" %>
+  <%= link_to "Back to laboratories", laboratories_path, class: "btn btn-sm btn-secondary" %>
 </div>

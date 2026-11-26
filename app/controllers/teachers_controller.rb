@@ -1,13 +1,41 @@
 class TeachersController < ApplicationController
+  add_breadcrumb "Home", :root_path
+  add_breadcrumb "Teachers", :teachers_path
   before_action :set_teacher, only: %i[ show edit update destroy ]
 
   # GET /teachers or /teachers.json
   def index
-    @teachers = Teacher.all
+    @pagy, @teachers = pagy(:offset, Teacher.order(:name), limit: 10)
+    @q = Teacher.ransack(params[:q])
+    @pagy, @teachers = pagy(:offset, @q.result.order(:name), limit: 10)
   end
+
+  def export_pdf
+    require "prawn/table"
+
+    rows = [["Name", "Email", "Specialization"]] +
+         Teacher.all.map { |t| [t.name, t.email, t.specialization] }
+
+    pdf = Prawn::Document.new
+    pdf.text "Teachers", size: 20, style: :bold
+    pdf.table(rows, header: true)
+    send_data pdf.render, filename: "teachers.pdf",
+              type: "application/pdf", disposition: "inline"
+  end
+
+  def export_excel
+      package = Axlsx::Package.new
+      package.workbook.add_worksheet(name: "teachers") do |sheet|
+        sheet.add_row %w[Name Email Specialization]
+        Teacher.find_each { |t| sheet.add_row [t.name, t.email, t.specialization]
+      }
+      end
+    send_data package.to_stream.read, filename: "teachers.xlsx"
+    end
 
   # GET /teachers/1 or /teachers/1.json
   def show
+    add_breadcrumb @teacher.name
   end
 
   # GET /teachers/new
@@ -60,7 +88,7 @@ class TeachersController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_teacher
-      @teacher = Teacher.find(params.expect(:id))
+      @teacher = Teacher.friendly.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

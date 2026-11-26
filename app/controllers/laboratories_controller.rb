@@ -1,13 +1,41 @@
 class LaboratoriesController < ApplicationController
+  add_breadcrumb "Home", :root_path
+  add_breadcrumb "Laboratories", :laboratories_path
   before_action :set_laboratory, only: %i[ show edit update destroy ]
 
   # GET /laboratories or /laboratories.json
   def index
-    @laboratories = Laboratory.all
+    @pagy, @laboratories = pagy(:offset, Laboratory.order(:name), limit: 10)
+    @q = Laboratory.ransack(params[:q])
+    @pagy, @laboratories = pagy(:offset, @q.result.order(:name), limit: 10)
+  end
+
+    def export_pdf
+    require "prawn/table"
+
+    rows = [["Name", "Location"]] +
+         Laboratory.all.map { |l| [l.name, l.location] }
+    
+    pdf = Prawn::Document.new
+    pdf.text "Laboratories", size: 20, style: :bold
+    pdf.table(rows, header: true)
+    send_data pdf.render, filename: "laboratories.pdf",
+              type: "application/pdf", disposition: "inline"
+  end
+
+  def export_excel
+    package = Axlsx::Package.new
+    package.workbook.add_worksheet(name: "Laboratories") do |sheet|
+      sheet.add_row %w[Name Location]
+      Laboratory.find_each { |l| sheet.add_row [l.name, l.location]
+    }
+    end
+  send_data package.to_stream.read, filename: "laboratories.xlsx"
   end
 
   # GET /laboratories/1 or /laboratories/1.json
   def show
+    add_breadcrumb @laboratory.name 
   end
 
   # GET /laboratories/new
@@ -60,7 +88,7 @@ class LaboratoriesController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_laboratory
-      @laboratory = Laboratory.find(params.expect(:id))
+      @laboratory = Laboratory.friendly.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

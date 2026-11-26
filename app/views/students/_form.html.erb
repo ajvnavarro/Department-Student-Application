@@ -1,47 +1,54 @@
-<!--input and output like response ordisplay of words-->
+<%= form_with(model: student) do |form| %>
+  <% if student.errors.any? %>
+    <div class="alert alert-danger">
+      <h2 class="h6 fw-bold mb-2"><%= pluralize(student.errors.count, "error") %> prohibited this student from being saved:</h2>
 
-    <div class="card d-flex p-2 text-center position-relative border-dark mb-3 align">
-      <div class="card-header text-bg-dark mb-3 rounded-3">
-        <h1><%= title %></h1>
-      </div>
-    <%= form_with(model: student) do |form| %>
-      <% if student.errors.any? %>
-        <div style="color: red">
-          <h2><%= pluralize(student.errors.count, "error") %> prohibited this student from being saved:</h2>
+      <ul class="mb-0">
+        <% student.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
 
-          <ul>
-            <% student.errors.each do |error| %>
-              <li><%= error.full_message %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
+  <div class="mb-3">
+    <%= form.label :name, class: "form-label" %>
+    <%= form.text_field :name, class: [ "form-control", { "is-invalid" => student.errors[:name].any? } ] %>
+    <% if student.errors[:name].any? %>
+      <div class="invalid-feedback"><%= student.errors[:name].join(", ") %></div>
+    <% end %>
+  </div>
 
-      <div class="input-group mb-3">
-        <%= form.label :name, class: "input-group-text", id: "basic-addon1" %>
-        <%= form.text_field :name, class:"form-control", placeholder: "Full Name" %>
-      </div>
+  <div class="mb-3">
+    <%= form.label :year_level, class: "form-label" %>
+    <%= form.text_field :year_level, class: [ "form-control", { "is-invalid" => student.errors[:year_level].any? } ] %>
+    <% if student.errors[:year_level].any? %>
+      <div class="invalid-feedback"><%= student.errors[:year_level].join(", ") %></div>
+    <% end %>
+  </div>
 
-      <div class="input-group mb-3">
-        <%= form.label :year_level, class: "input-group-text", id: "basic-addon1" %>
-        <%= form.number_field :year_level, class:"form-control", placeholder: "Year Level" %>
-      </div>
+  <div class="mb-3">
+    <%= form.label :program, class: "form-label" %>
+    <%= form.text_field :program, class: [ "form-control", { "is-invalid" => student.errors[:program].any? } ] %>
+    <% if student.errors[:program].any? %>
+      <div class="invalid-feedback"><%= student.errors[:program].join(", ") %></div>
+    <% end %>
+  </div>
 
-      <div class="input-group mb-3">
-        <%= form.label :program, class: "input-group-text", id: "basic-addon1" %>
-        <%= form.text_field :program, class:"form-control", placeholder: "Program" %>
-      </div>
+  <div class="mb-3">
+    <%= form.label :department_id, "Department", class: "form-label" %>
+    <%= form.collection_select :department_id,
+                                Department.order(:name),
+                                :id,
+                                :name,
+                                { prompt: "Select a Department" },
+                                { class: [ "form-select", { "is-invalid" => student.errors[:department_id].any? } ] } %>
+    <% if student.errors[:department_id].any? %>
+      <div class="invalid-feedback"><%= student.errors[:department_id].join(", ") %></div>
+    <% end %>
+  </div>
 
-      <div class="input-group mb-3">
-        <%= form.label :department_id, class: "input-group-text", id: "basic-addon1" %>
-        <%= form.collection_select :department_id,
-                                    Department.order(:name),
-                                    :id,
-                                    :name,
-                                    { prompt: "Select a department"}, class: "btn btn-outline-secondary dropdown-toggle", type:"button", type: "text", class: "form-control"%>
-      </div>
-
-      <div class="d-grid gap-2 mx-auto p-2">
-        <%= form.submit class: "btn btn-success" %>
-    </div>  
+  <div class="d-flex gap-2">
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
 <% end %>

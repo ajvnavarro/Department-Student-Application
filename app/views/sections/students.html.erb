@@ -1,0 +1,61 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="mb-1"><%= @section.name %></h1>
+    <p class="text-muted mb-0">
+      <%= @section.subject.name %>
+    </p>
+  </div>
+
+  <%= link_to "Back", teacher_path(@section.subject.teacher),
+              class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>Enrolled Students</span>
+
+    <span class="badge text-bg-secondary">
+      <%= @students.count %>
+    </span>
+  </div>
+
+  <% if @students.any? %>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Year Level</th>
+            <th>Program</th>
+            <th>Department</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @students.each do |student| %>
+            <tr>
+              <td class="fw-semibold">
+                <%= student.name %>
+              </td>
+              <td>
+                <%= student.year_level %>
+              </td>
+              <td>
+                <%= student.program %>
+              </td>
+              <td>
+                <%= student.department.name %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="card-body">
+      <p class="text-muted mb-0">
+        No students are enrolled in this section.
+      </p>
+    </div>
+  <% end %>
+</div>

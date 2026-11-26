@@ -1,12 +1,17 @@
-<% content_for :title, "Editing section" %>
+<% content_for :title, "Editing #{@section.name}" %>
 
-<h1>Editing section</h1>
+<div class="mb-4">
+  <h1 class="mb-1">Editing Section</h1>
+  <p class="text-muted mb-0"><%= @section.name %></p>
+</div>
 
-<%= render "form", section: @section %>
+<div class="card" style="max-width: 560px;">
+  <div class="card-body">
+    <%= render "form", section: @section %>
+  </div>
+</div>
 
-<br>
-
-<div>
-  <%= link_to "Show this section", @section %> |
-  <%= link_to "Back to sections", sections_path %>
+<div class="d-flex gap-3 mt-3">
+  <%= link_to "Show this section", @section, class: "btn btn-sm btn-secondary" %>
+  <%= link_to "Back to sections", sections_path, class: "btn btn-sm btn-secondary" %>
 </div>

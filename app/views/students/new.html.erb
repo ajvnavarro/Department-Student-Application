@@ -1,13 +1,15 @@
-<!-- for ui -->
-
-<!-- <% %> erb format -->
 <% content_for :title, "New student" %>
 
-<!-- equal sign means to be displayed -->
-<%= render "form", student: @student, title: "New Student" %>
+<div class="mb-4">
+  <h1 class="mb-1">New Student</h1>
+</div>
 
-<br>
+<div class="card" style="max-width: 560px;">
+  <div class="card-body">
+    <%= render "form", student: @student %>
+  </div>
+</div>
 
-<div class="d-grid gap-2 p-2"">
-  <%= link_to "Back to students", students_path, class: "btn btn-primary"%>
+<div class="d-flex gap-3 mt-3">
+  <%= link_to "Back to students", students_path, class: "btn btn-sm btn-secondary" %>
 </div>

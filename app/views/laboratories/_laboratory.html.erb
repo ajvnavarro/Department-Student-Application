@@ -1,17 +1,10 @@
-<div id="<%= dom_id laboratory %>">
-  <p>
-    <strong>Name:</strong>
-    <%= laboratory.name %>
-  </p>
+<dl class="row mb-0" id="<%= dom_id laboratory %>">
+  <dt class="col-5 text-muted fw-normal">Name</dt>
+  <dd class="col-7 fw-semibold"><%= laboratory.name %></dd>
 
-  <p>
-    <strong>Location:</strong>
-    <%= laboratory.location %>
-  </p>
+  <dt class="col-5 text-muted fw-normal">Location</dt>
+  <dd class="col-7"><%= laboratory.location %></dd>
 
-  <p>
-    <strong>Department:</strong>
-    <%= laboratory.department.name %>
-  </p>
-
-</div>
+  <dt class="col-5 text-muted fw-normal">Department</dt>
+  <dd class="col-7 mb-0"><%= laboratory.department.name %></dd>
+</dl>

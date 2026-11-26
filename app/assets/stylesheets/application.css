@@ -1,10 +1,25 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+/* Gradient colors for each theme */
+:root,
+[data-bs-theme="light"] {
+  --bg-from: #f8fbff;
+  --bg-to: #d6e4ff;
+}
+
+[data-bs-theme="dark"] {
+  --bg-from: #1d2233;
+  --bg-to: #090b12;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-from), var(--bg-to)) fixed;
+}
+
+.directory-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.directory-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+}

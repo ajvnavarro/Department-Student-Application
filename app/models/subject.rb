@@ -1,10 +1,20 @@
 class Subject < ApplicationRecord
+  extend FriendlyId
+  friendly_id :name, use: :slugged
   belongs_to :teacher
   has_many :sections, dependent: :destroy
 
   after_create :recalculate_salary
   after_destroy :recalculate_salary
   after_update :recalculate_salary
+
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[name teacher_id]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    %w[teacher]
+  end
 
   private
     def recalculate_salary

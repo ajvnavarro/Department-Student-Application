@@ -1,16 +1,16 @@
-class BackfillStudentEnrollmentTotals < ActiveRecord::Migration[8.0]
+class BackfillStudentEnrollmentTotals < ActiveRecord::Migration[8.1]
   def up
     Student.find_each do |student|
-      tuition_fee = 0
       subjects_count = 0
-      number_of_units = 0.0
+      number_of_units = 0
+      tuition_fee = 0.0
 
-      student.classlists.find_each do |classlist|
+      student.classlists.each do |classlist|
         subject = classlist.section.subject
 
         subjects_count += 1
         number_of_units += subject.number_of_units
-        tuition_fee += subject.per_unit_rate * subject.number_of_units
+        tuition_fee += subject.number_of_units * subject.per_unit_rate
       end
 
       student.update_columns(

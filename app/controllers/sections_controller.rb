@@ -1,13 +1,47 @@
 class SectionsController < ApplicationController
+  add_breadcrumb "Home", :root_path
+  add_breadcrumb "Sections", :sections_path
+
   before_action :set_section, only: %i[ show edit update destroy ]
 
+  def students
+    @section = Section.find(params[:id])
+    @students = @section.students
+  end
+  
   # GET /sections or /sections.json
   def index
-    @sections = Section.all
+    @pagy, @sections = pagy(:offset, Section.order(:name), limit: 10)
+    @q = Section.ransack(params[:q])
+    @pagy, @sections = pagy(:offset, @q.result.order(:name), limit: 10)
+  end
+
+  def export_pdf
+  require "prawn/table"
+
+  rows = [["Name", "Room", "Teacher", "Timeslot"]] +
+         Section.all.map { |s| [s.name, s.room, s.subject.teacher.name, s.timeslot] }
+    
+  pdf = Prawn::Document.new
+  pdf.text "Sections", size: 20, style: :bold
+  pdf.table(rows, header: true)
+  send_data pdf.render, filename: "sections.pdf",
+            type: "application/pdf", disposition: "inline"
+  end
+
+  def export_excel
+    package = Axlsx::Package.new
+    package.workbook.add_worksheet(name: "Sections") do |sheet|
+      sheet.add_row %w[Name Room Teacher Timeslot]
+      Section.find_each { |s| sheet.add_row [s.name, s.room, s.subject.teacher.name, s.timeslot] 
+    }
+    end
+  send_data package.to_stream.read, filename: "sections.xlsx"
   end
 
   # GET /sections/1 or /sections/1.json
   def show
+    add_breadcrumb @section.name 
   end
 
   # GET /sections/new
@@ -60,7 +94,7 @@ class SectionsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_section
-      @section = Section.find(params.expect(:id))
+      @section = Section.friendly.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

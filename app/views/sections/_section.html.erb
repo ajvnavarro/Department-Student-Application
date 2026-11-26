@@ -1,30 +1,17 @@
-<div id="<%= dom_id section %>">
+<dl class="row mb-0" id="<%= dom_id section %>">
+  <dt class="col-5 text-muted fw-normal">Subject</dt>
+  <dd class="col-7 fw-semibold"><%= section.subject.name %></dd>
 
-  <p>
-    <strong>Subject:</strong>
-    <%= section.subject.name %>
-  </p>
+  <dt class="col-5 text-muted fw-normal">Teacher</dt>
+  <dd class="col-7"><%= section.subject.teacher.name %></dd>
 
-  <p>
-    <strong>Teacher:</strong>
-    <%= section.subject.teacher.name %>
-  </p>
+  <dt class="col-5 text-muted fw-normal">Section</dt>
+  <dd class="col-7"><%= section.name %></dd>
 
-  <p>
-    <strong>Name:</strong>
-    <%= section.name %>
-  </p>
+  <dt class="col-5 text-muted fw-normal">Room</dt>
+  <dd class="col-7"><%= section.room %></dd>
 
-  <p>
-    <strong>Room:</strong>
-    <%= section.room %>
-  </p>
+  <dt class="col-5 text-muted fw-normal">Timeslot</dt>
+  <dd class="col-7 mb-0"><%= section.timeslot %></dd>
+</dl>
 
-  <p>
-    <strong>Timeslot:</strong>
-    <%= section.timeslot %>
-  </p>
-
-  
-
-</div>

@@ -1,9 +1,9 @@
 <%= form_with(model: department) do |form| %>
   <% if department.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(department.errors.count, "error") %> prohibited this department from being saved:</h2>
+    <div class="alert alert-danger">
+      <h2 class="h6 fw-bold mb-2"><%= pluralize(department.errors.count, "error") %> prohibited this department from being saved:</h2>
 
-      <ul>
+      <ul class="mb-0">
         <% department.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
@@ -11,17 +11,23 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :name, style: "display: block" %>
-    <%= form.text_field :name %>
+  <div class="mb-3">
+    <%= form.label :name, class: "form-label" %>
+    <%= form.text_field :name, class: [ "form-control", { "is-invalid" => department.errors[:name].any? } ] %>
+    <% if department.errors[:name].any? %>
+      <div class="invalid-feedback"><%= department.errors[:name].join(", ") %></div>
+    <% end %>
   </div>
 
-  <div>
-    <%= form.label :location, style: "display: block" %>
-    <%= form.text_field :location %>
+  <div class="mb-3">
+    <%= form.label :location, class: "form-label" %>
+    <%= form.text_field :location, class: [ "form-control", { "is-invalid" => department.errors[:location].any? } ] %>
+    <% if department.errors[:location].any? %>
+      <div class="invalid-feedback"><%= department.errors[:location].join(", ") %></div>
+    <% end %>
   </div>
 
-  <div>
-    <%= form.submit %>
+  <div class="d-flex gap-2">
+    <%= form.submit class: "btn btn-primary" %>
   </div>
 <% end %>

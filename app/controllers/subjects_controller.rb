@@ -1,13 +1,42 @@
 class SubjectsController < ApplicationController
+  add_breadcrumb "Home", :root_path
+  add_breadcrumb "Subjects", :subjects_path
+
   before_action :set_subject, only: %i[ show edit update destroy ]
 
   # GET /subjects or /subjects.json
   def index
-    @subjects = Subject.all
+    @pagy, @subjects = pagy(:offset, Subject.order(:name), limit: 10)
+    @q = Subject.ransack(params[:q])
+    @pagy, @subjects = pagy(:offset, @q.result.order(:name), limit: 10)
+  end
+
+  def export_pdf
+    require "prawn/table"
+
+    rows = [["Name", "Teacher", "No of Units"]] +
+         Subject.all.map { |s| [s.name, s.teacher.name, s.number_of_units] }
+
+    pdf = Prawn::Document.new
+    pdf.text "Subjects", size: 20, style: :bold
+    pdf.table(rows, header: true)
+    send_data pdf.render, filename: "subjects.pdf",
+              type: "application/pdf", disposition: "inline"
+  end
+
+  def export_excel
+    package = Axlsx::Package.new
+    package.workbook.add_worksheet(name: "Subjects") do |sheet|
+      sheet.add_row %w[Name Teacher No_of_Units]
+      Subject.find_each { |s| sheet.add_row [s.name, s.teacher.name, s.number_of_units]
+    }
+    end
+  send_data package.to_stream.read, filename: "subjects.xlsx"
   end
 
   # GET /subjects/1 or /subjects/1.json
   def show
+    add_breadcrumb @subject.name
   end
 
   # GET /subjects/new
@@ -68,7 +97,7 @@ class SubjectsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_subject
-      @subject = Subject.find(params.expect(:id))
+      @subject = Subject.friendly.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

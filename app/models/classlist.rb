@@ -1,6 +1,14 @@
 class Classlist < ApplicationRecord
-  belongs_to :section, counter_cache: :students_count
   belongs_to :student
+  belongs_to :section, counter_cache: :students_count
+
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[student_id section_id]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    %w[student section]
+  end
 
   after_create :student_enrolled
   after_destroy :student_dropped

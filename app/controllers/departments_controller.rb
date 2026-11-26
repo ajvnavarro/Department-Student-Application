@@ -1,13 +1,41 @@
 class DepartmentsController < ApplicationController
+  add_breadcrumb "Home", :root_path
+  add_breadcrumb "Departments", :departments_path
   before_action :set_department, only: %i[ show edit update destroy ]
 
   # GET /departments or /departments.json
   def index
-    @departments = Department.all
+    @pagy, @departments = pagy(:offset, Department.order(:name), limit: 10)
+    @q = Department.ransack(params[:q])
+    @pagy, @departments = pagy(:offset, @q.result.order(:name), limit: 10)
+  end
+
+  def export_pdf
+    require "prawn/table"
+
+    rows = [["Name", "Location"]] +
+         Department.all.map { |d| [d.name, d.location] }
+    
+    pdf = Prawn::Document.new
+    pdf.text "Departments", size: 20, style: :bold
+    pdf.table(rows, header: true)
+    send_data pdf.render, filename: "departments.pdf",
+              type: "application/pdf", disposition: "inline"
+  end
+
+  def export_excel
+    package = Axlsx::Package.new
+    package.workbook.add_worksheet(name: "Departments") do |sheet|
+      sheet.add_row %w[Name Location]
+      Department.find_each { |d| sheet.add_row [d.name, d.locaion] 
+    }
+    end
+  send_data package.to_stream.read, filename: "departments.xlsx"
   end
 
   # GET /departments/1 or /departments/1.json
   def show
+    add_breadcrumb @department.name 
   end
 
   # GET /departments/new
@@ -60,7 +88,7 @@ class DepartmentsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_department
-      @department = Department.find(params.expect(:id))
+      @department = Department.friendly.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

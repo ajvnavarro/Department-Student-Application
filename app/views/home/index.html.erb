@@ -1,1 +1,237 @@
-<h1>welcome to homepage</h1>
+<%# 5.1 Hero + Tasks 1 and 5 %>
+<div class="p-5 mb-4 bg-body-tertiary rounded-3">
+  <h1 class="display-5 fw-bold">Department Student Directory</h1>
+  <p class="lead">Explore the people, programs, and academic structure of the department.</p>
+
+  <div class="d-flex gap-2">
+    <%= link_to "Browse Students", students_path, class: "btn btn-primary btn-lg" %>
+    <%= link_to "Browse Teachers", teachers_path, class: "btn btn-outline-secondary btn-lg" %>
+  </div>
+</div>
+
+<%# 5.2 Explore the Directory + Tasks 2 and 6 %>
+<h2 class="h4 fw-bold mb-3">Explore the Directory</h2>
+
+<div class="row g-3 mb-4">
+
+  <%# Departments %>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card h-100 border-0 shadow-sm directory-card">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3">
+            <i class="bi bi-building fs-4"></i>
+          </div>
+          <h3 class="card-title h5 fw-bold mb-0">Departments</h3>
+        </div>
+
+        <p class="card-text text-body-secondary small">
+          Offices and where to find them.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <%= link_to "View all", departments_path,
+              class: "btn btn-sm btn-primary" %>
+          <%= link_to "Add new", new_department_path,
+              class: "btn btn-sm btn-outline-secondary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%# Students %>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card h-100 border-0 shadow-sm directory-card">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3">
+            <i class="bi bi-people fs-4"></i>
+          </div>
+          <h3 class="card-title h5 fw-bold mb-0">Students</h3>
+        </div>
+
+        <p class="card-text text-body-secondary small">
+          Everyone enrolled in the departments.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <%= link_to "View all", students_path,
+              class: "btn btn-sm btn-primary" %>
+          <%= link_to "Add new", new_student_path,
+              class: "btn btn-sm btn-outline-secondary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%# Teachers %>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card h-100 border-0 shadow-sm directory-card">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3">
+            <i class="bi bi-person-badge fs-4"></i>
+          </div>
+          <h3 class="card-title h5 fw-bold mb-0">Teachers</h3>
+        </div>
+
+        <p class="card-text text-body-secondary small">
+          The faculty and what they teach.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <%= link_to "View all", teachers_path,
+              class: "btn btn-sm btn-primary" %>
+          <%= link_to "Add new", new_teacher_path,
+              class: "btn btn-sm btn-outline-secondary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%# Subjects %>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card h-100 border-0 shadow-sm directory-card">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3">
+            <i class="bi bi-book fs-4"></i>
+          </div>
+          <h3 class="card-title h5 fw-bold mb-0">Subjects</h3>
+        </div>
+
+        <p class="card-text text-body-secondary small">
+          Courses offered and their units.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <%= link_to "View all", subjects_path,
+              class: "btn btn-sm btn-primary" %>
+          <%= link_to "Add new", new_subject_path,
+              class: "btn btn-sm btn-outline-secondary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%# Sections %>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card h-100 border-0 shadow-sm directory-card">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3">
+            <i class="bi bi-diagram-3 fs-4"></i>
+          </div>
+          <h3 class="card-title h5 fw-bold mb-0">Sections</h3>
+        </div>
+
+        <p class="card-text text-body-secondary small">
+          Class sections, rooms, and schedules.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <%= link_to "View all", sections_path,
+              class: "btn btn-sm btn-primary" %>
+          <%= link_to "Add new", new_section_path,
+              class: "btn btn-sm btn-outline-secondary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%# Laboratories %>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card h-100 border-0 shadow-sm directory-card">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3">
+            <i class="bi bi-pc-display fs-4"></i>
+          </div>
+          <h3 class="card-title h5 fw-bold mb-0">Laboratories</h3>
+        </div>
+
+        <p class="card-text text-body-secondary small">
+          Lab rooms and where they are.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <%= link_to "View all", laboratories_path,
+              class: "btn btn-sm btn-primary" %>
+          <%= link_to "Add new", new_laboratory_path,
+              class: "btn btn-sm btn-outline-secondary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%# Class Lists %>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card h-100 border-0 shadow-sm directory-card">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3">
+            <i class="bi bi-card-list fs-4"></i>
+          </div>
+          <h3 class="card-title h5 fw-bold mb-0">Class Lists</h3>
+        </div>
+
+        <p class="card-text text-body-secondary small">
+          Enroll a student in a class.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <%= link_to "View all", classlists_path,
+              class: "btn btn-sm btn-primary" %>
+          <%= link_to "Add new", new_classlist_path,
+              class: "btn btn-sm btn-outline-secondary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%# 5.3 Directory Overview + Tasks 3 and 7 %>
+<h2 class="h4 mb-3">Directory Overview</h2>
+
+<div class="row g-3 mb-4">
+  <% [
+       [@department_count, "Departments"],
+       [@student_count,    "Students"],
+       [@teacher_count,    "Teachers"],
+       [@subject_count,    "Subjects"],
+       [@section_count,    "Sections"],
+       [@laboratory_count, "Laboratories"],
+       [@classlist_count,  "Class Lists"]
+     ].each do |count, label| %>
+    <div class="col-6 col-md-4 col-xl-2">
+      <div class="card text-center h-100">
+        <div class="card-body">
+          <div class="display-6 fw-bold"><%= count %></div>
+          <div class="text-body-secondary"><%= label %></div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<%# 5.4 Meet Our Faculty + Tasks 4 and 8 %>
+<h2 class="h4 mb-3">Meet Our Faculty</h2>
+
+<div class="row g-3 mb-4">
+  <% @teachers.each do |teacher| %>
+    <div class="col-sm-6 col-lg-4">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <%= image_tag "avatar.svg", alt: teacher.name,
+                width: 96, height: 96, class: "rounded-circle mb-3" %>
+          <h3 class="card-title h5"><%= teacher.name %></h3>
+          <p class="card-text text-body-secondary"><%= teacher.specialization %></p>
+          <p class="card-text small text-body-secondary"><%= teacher.department.name %></p>
+          <%= link_to "View profile", teacher, class: "btn btn-sm btn-outline-primary" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<%= link_to "See all faculty →", teachers_path, class: "btn btn-sm btn-primary" %>

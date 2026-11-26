@@ -1,13 +1,41 @@
 class ClasslistsController < ApplicationController
+  add_breadcrumb "Home", :root_path
+  add_breadcrumb "Classlists", :classlists_path
   before_action :set_classlist, only: %i[ show edit update destroy ]
 
   # GET /classlists or /classlists.json
   def index
-    @classlists = Classlist.all
+    @pagy, @classlists = pagy(:offset, Classlist.order(:id), limit: 10)
+    @q = Classlist.ransack(params[:q])
+    @pagy, @classlists = pagy(:offset, @q.result.order(:id), limit: 10)
+  end
+
+  def export_pdf
+    require "prawn/table"
+
+    rows = [["Student", "Section", "Subject"]] +
+         Classlist.all.map { |c| [c.student.name, c.section.name, c.section.subject.name] }
+    
+    pdf = Prawn::Document.new
+    pdf.text "Classlists", size: 20, style: :bold
+    pdf.table(rows, header: true)
+    send_data pdf.render, filename: "classlists.pdf",
+              type: "application/pdf", disposition: "inline"
+  end
+
+  def export_excel
+    package = Axlsx::Package.new
+    package.workbook.add_worksheet(name: "Classlists") do |sheet|
+      sheet.add_row %w[Student Section Subject]
+      Classlist.find_each { |c| sheet.add_row [c.student.name, c.section.name, c.section.subject.name]
+    }
+    end
+  send_data package.to_stream.read, filename: "classlists.xlsx"
   end
 
   # GET /classlists/1 or /classlists/1.json
   def show
+    add_breadcrumb @classlist.name 
   end
 
   # GET /classlists/new
@@ -74,6 +102,6 @@ class ClasslistsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def classlist_params
-      params.expect(classlist: [ :section_id, :student_id ])
+      params.expect(classlist: [ :student_id, :section_id ])
     end
 end

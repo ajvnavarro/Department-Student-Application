@@ -1,15 +1,47 @@
 class StudentsController < ApplicationController
+  add_breadcrumb "Home", :root_path
+  add_breadcrumb "Students", :students_path
+
   before_action :set_student, only: %i[ show edit update destroy ]
 
   # GET /students or /students.json
   def index
-    @students = Student.order(:name)
+    @pagy, @students = pagy(:offset, Student.order(:name), limit: 10)
+    
+    # for student search
+    @q = Student.ransack(params[:q])
+    @pagy, @students = pagy(:offset, @q.result.order(:name), limit: 10)
+
   end
 
+  def export_pdf
+    require "prawn/table"
+
+    rows = [["Name", "Year Level", "Program"]] +
+         Student.all.map { |s| [s.name, s.year_level, s.program] }
+
+    pdf = Prawn::Document.new
+    pdf.text "Students", size: 20, style: :bold
+    pdf.table(rows, header: true)
+    send_data pdf.render, filename: "students.pdf",
+              type: "application/pdf", disposition: "inline"
+  end
+
+  def export_excel
+    package = Axlsx::Package.new
+    package.workbook.add_worksheet(name: "Students") do |sheet|
+      sheet.add_row %w[Name Year Program]
+      Student.find_each { |s| sheet.add_row [s.name, s.year_level, s.program] 
+    }
+    end
+  send_data package.to_stream.read, filename: "students.xlsx"
+  end
+  
   # GET /students/1 or /students/1.json
   def show
     @classlist = Classlist.new(student: @student)
     @available_sections = Section.where.not(id: @student.section_ids).order(:name)
+    add_breadcrumb @student.name 
   end
 
   # GET /students/new
@@ -62,7 +94,7 @@ class StudentsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_student
-      @student = Student.find(params.expect(:id))
+      @student = Student.friendly.find(params[:id])
     end
 
     # Only allow a list of trusted parameters through.

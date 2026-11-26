@@ -1,4 +1,4 @@
-class CreateLaboratories < ActiveRecord::Migration[8.0]
+class CreateLaboratories < ActiveRecord::Migration[8.1]
   def change
     create_table :laboratories do |t|
       t.string :name

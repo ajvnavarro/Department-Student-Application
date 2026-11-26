@@ -1,9 +1,9 @@
 <%= form_with(model: laboratory) do |form| %>
   <% if laboratory.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(laboratory.errors.count, "error") %> prohibited this laboratory from being saved:</h2>
+    <div class="alert alert-danger">
+      <h2 class="h6 fw-bold mb-2"><%= pluralize(laboratory.errors.count, "error") %> prohibited this laboratory from being saved:</h2>
 
-      <ul>
+      <ul class="mb-0">
         <% laboratory.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
@@ -11,26 +11,36 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :name, style: "display: block" %>
-    <%= form.text_field :name %>
+  <div class="mb-3">
+    <%= form.label :name, class: "form-label" %>
+    <%= form.text_field :name, class: [ "form-control", { "is-invalid" => laboratory.errors[:name].any? } ] %>
+    <% if laboratory.errors[:name].any? %>
+      <div class="invalid-feedback"><%= laboratory.errors[:name].join(", ") %></div>
+    <% end %>
   </div>
 
-  <div>
-    <%= form.label :location, style: "display: block" %>
-    <%= form.text_field :location %>
+  <div class="mb-3">
+    <%= form.label :location, class: "form-label" %>
+    <%= form.text_field :location, class: [ "form-control", { "is-invalid" => laboratory.errors[:location].any? } ] %>
+    <% if laboratory.errors[:location].any? %>
+      <div class="invalid-feedback"><%= laboratory.errors[:location].join(", ") %></div>
+    <% end %>
   </div>
 
-  <div>
-    <%= form.label :department_id, style: "display: block" %>
+  <div class="mb-3">
+    <%= form.label :department_id, "Department", class: "form-label" %>
     <%= form.collection_select :department_id,
                                 Department.order(:name),
                                 :id,
                                 :name,
-                                {prompt: "Select a Department"} %>
+                                { prompt: "Select a Department" },
+                                { class: [ "form-select", { "is-invalid" => laboratory.errors[:department_id].any? } ] } %>
+    <% if laboratory.errors[:department_id].any? %>
+      <div class="invalid-feedback"><%= laboratory.errors[:department_id].join(", ") %></div>
+    <% end %>
   </div>
 
-  <div>
-    <%= form.submit %>
+  <div class="d-flex gap-2">
+    <%= form.submit class: "btn btn-primary" %>
   </div>
 <% end %>

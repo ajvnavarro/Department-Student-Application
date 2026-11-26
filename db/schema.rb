@@ -10,77 +10,102 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_09_17_084311) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_02_152337) do
   create_table "classlists", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
-    t.bigint "student_id", null: false
-    t.bigint "section_id", null: false
     t.datetime "created_at", null: false
+    t.bigint "section_id", null: false
+    t.bigint "student_id", null: false
     t.datetime "updated_at", null: false
     t.index ["section_id"], name: "index_classlists_on_section_id"
     t.index ["student_id"], name: "index_classlists_on_student_id"
   end
 
   create_table "departments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
-    t.string "name"
-    t.string "location"
     t.datetime "created_at", null: false
+    t.string "location"
+    t.string "name"
+    t.string "slug"
+    t.integer "students_count", default: 0
+    t.integer "teachers_count", default: 0
     t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_departments_on_slug", unique: true
+  end
+
+  create_table "friendly_id_slugs", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.datetime "created_at"
+    t.string "scope"
+    t.string "slug", null: false
+    t.integer "sluggable_id", null: false
+    t.string "sluggable_type", limit: 50
+    t.index ["slug", "sluggable_type", "scope"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_scope", unique: true, length: { slug: 70, scope: 70 }
+    t.index ["slug", "sluggable_type"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type", length: { slug: 140 }
+    t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
   end
 
   create_table "laboratories", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
-    t.string "name"
-    t.string "location"
-    t.bigint "department_id", null: false
     t.datetime "created_at", null: false
+    t.bigint "department_id", null: false
+    t.string "location"
+    t.string "name"
+    t.string "slug"
     t.datetime "updated_at", null: false
     t.index ["department_id"], name: "index_laboratories_on_department_id"
+    t.index ["slug"], name: "index_laboratories_on_slug", unique: true
   end
 
   create_table "sections", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.datetime "created_at", null: false
     t.string "name"
     t.string "room"
-    t.string "timeslot"
-    t.bigint "subject_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.string "slug"
     t.integer "students_count", default: 0
+    t.bigint "subject_id", null: false
+    t.string "timeslot"
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_sections_on_slug", unique: true
     t.index ["subject_id"], name: "index_sections_on_subject_id"
   end
 
   create_table "students", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
-    t.string "name"
-    t.integer "year_level"
-    t.string "program"
-    t.bigint "department_id", null: false
     t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.float "tuition_fee", limit: 53, default: 0.0
-    t.integer "subjects_count", default: 0
+    t.bigint "department_id", null: false
+    t.string "name"
     t.integer "number_of_units", default: 0
+    t.string "program"
+    t.string "slug"
+    t.integer "subjects_count", default: 0
+    t.float "tuition_fee", limit: 53, default: 0.0
+    t.datetime "updated_at", null: false
+    t.integer "year_level"
     t.index ["department_id"], name: "index_students_on_department_id"
+    t.index ["slug"], name: "index_students_on_slug", unique: true
   end
 
   create_table "subjects", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
-    t.string "name"
-    t.bigint "teacher_id", null: false
     t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.integer "sections_count", default: 0
+    t.string "name"
     t.integer "number_of_units", default: 3
     t.float "per_unit_rate", limit: 53, default: 1000.0
+    t.integer "section_count", default: 0
+    t.string "slug"
+    t.bigint "teacher_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_subjects_on_slug", unique: true
     t.index ["teacher_id"], name: "index_subjects_on_teacher_id"
   end
 
   create_table "teachers", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
-    t.string "name"
-    t.string "email"
-    t.string "specialization"
-    t.bigint "department_id", null: false
     t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.bigint "department_id", null: false
+    t.string "email"
     t.float "monthly_salary", limit: 53, default: 0.0
+    t.string "name"
     t.float "per_unit_rate", limit: 53, default: 1000.0
+    t.string "slug"
+    t.string "specialization"
+    t.datetime "updated_at", null: false
     t.index ["department_id"], name: "index_teachers_on_department_id"
+    t.index ["slug"], name: "index_teachers_on_slug", unique: true
   end
 
   add_foreign_key "classlists", "sections"

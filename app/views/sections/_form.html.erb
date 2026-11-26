@@ -1,9 +1,9 @@
 <%= form_with(model: section) do |form| %>
   <% if section.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(section.errors.count, "error") %> prohibited this section from being saved:</h2>
+    <div class="alert alert-danger">
+      <h2 class="h6 fw-bold mb-2"><%= pluralize(section.errors.count, "error") %> prohibited this section from being saved:</h2>
 
-      <ul>
+      <ul class="mb-0">
         <% section.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
@@ -11,31 +11,53 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :name, style: "display: block" %>
-    <%= form.text_field :name %>
+  <div class="mb-3">
+    <%= form.label :name, class: "form-label" %>
+    <%= form.text_field :name, class: [ "form-control", { "is-invalid" => section.errors[:name].any? } ] %>
+    <% if section.errors[:name].any? %>
+      <div class="invalid-feedback"><%= section.errors[:name].join(", ") %></div>
+    <% end %>
   </div>
 
-  <div>
-    <%= form.label :room, style: "display: block" %>
-    <%= form.text_field :room %>
+  <div class="mb-3">
+    <%= form.label :room, class: "form-label" %>
+    <%= form.text_field :room, class: [ "form-control", { "is-invalid" => section.errors[:room].any? } ] %>
+    <% if section.errors[:room].any? %>
+      <div class="invalid-feedback"><%= section.errors[:room].join(", ") %></div>
+    <% end %>
   </div>
 
-  <div>
-    <%= form.label :timeslot, style: "display: block" %>
-    <%= form.text_field :timeslot %>
+  <div class="mb-3">
+    <%= form.label :timeslot, class: "form-label" %>
+    <%= form.text_field :timeslot, class: [ "form-control", { "is-invalid" => section.errors[:timeslot].any? } ] %>
+    <% if section.errors[:timeslot].any? %>
+      <div class="invalid-feedback"><%= section.errors[:timeslot].join(", ") %></div>
+    <% end %>
   </div>
 
-  <div>
-    <%= form.label :subject_id, style: "display: block" %>
-    <%= form.collection_select :subject_id, 
-                                Subject.order(:name), 
-                                :id, 
-                                :name, 
-                                {prompt: "Select a subject"} %>
-  </div>
+<div class="mb-3">
+  <%= form.label :subject_id, "Subject", class: "form-label" %>
 
-  <div>
-    <%= form.submit %>
+  <%= form.collection_select :subject_id,
+                             Subject.order(:name),
+                             :id,
+                             :name,
+                             { prompt: "Select a subject" },
+                             {
+                               class: [
+                                 "form-select",
+                                 { "is-invalid" => section.errors[:subject_id].any? }
+                               ]
+                             } %>
+
+  <% if section.errors[:subject_id].any? %>
+    <div class="invalid-feedback">
+      <%= section.errors[:subject_id].join(", ") %>
+    </div>
+  <% end %>
+</div>
+
+  <div class="d-flex gap-2">
+    <%= form.submit class: "btn btn-primary" %>
   </div>
 <% end %>
