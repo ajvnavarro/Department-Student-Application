@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_28_135713) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_28_160338) do
   create_table "classlists", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.bigint "section_id", null: false
@@ -22,8 +22,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_135713) do
 
   create_table "departments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "location"
-    t.string "name"
+    t.string "location", null: false
+    t.string "name", null: false
     t.string "slug"
     t.integer "students_count", default: 0
     t.integer "teachers_count", default: 0
@@ -45,8 +45,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_135713) do
   create_table "laboratories", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.bigint "department_id", null: false
-    t.string "location"
-    t.string "name"
+    t.string "location", null: false
+    t.string "name", null: false
     t.string "slug"
     t.datetime "updated_at", null: false
     t.index ["department_id"], name: "index_laboratories_on_department_id"
@@ -55,8 +55,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_135713) do
 
   create_table "sections", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "name"
-    t.string "room"
+    t.string "name", null: false
+    t.string "room", null: false
     t.string "slug"
     t.integer "students_count", default: 0
     t.bigint "subject_id", null: false
@@ -78,21 +78,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_135713) do
   create_table "students", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.bigint "department_id", null: false
-    t.string "name"
+    t.string "name", null: false
     t.integer "number_of_units", default: 0
-    t.string "program"
+    t.string "program", null: false
     t.string "slug"
     t.integer "subjects_count", default: 0
     t.float "tuition_fee", limit: 53, default: 0.0
     t.datetime "updated_at", null: false
-    t.integer "year_level"
+    t.integer "year_level", null: false
     t.index ["department_id"], name: "index_students_on_department_id"
     t.index ["slug"], name: "index_students_on_slug", unique: true
+    t.check_constraint "`year_level` between 1 and 5", name: "students_year_level_range"
   end
 
   create_table "subjects", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "name"
+    t.string "name", null: false
     t.integer "number_of_units", default: 3
     t.float "per_unit_rate", limit: 53, default: 1000.0
     t.integer "section_count", default: 0
@@ -106,14 +107,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_28_135713) do
   create_table "teachers", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.bigint "department_id", null: false
-    t.string "email"
+    t.string "email", null: false
     t.float "monthly_salary", limit: 53, default: 0.0
-    t.string "name"
+    t.string "name", null: false
     t.float "per_unit_rate", limit: 53, default: 1000.0
     t.string "slug"
-    t.string "specialization"
+    t.string "specialization", null: false
     t.datetime "updated_at", null: false
     t.index ["department_id"], name: "index_teachers_on_department_id"
+    t.index ["email"], name: "index_teachers_on_email", unique: true
     t.index ["slug"], name: "index_teachers_on_slug", unique: true
   end
 
