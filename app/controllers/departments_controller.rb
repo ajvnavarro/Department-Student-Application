@@ -2,6 +2,8 @@ class DepartmentsController < ApplicationController
   add_breadcrumb "Home", :root_path
   add_breadcrumb "Departments", :departments_path
   before_action :set_department, only: %i[ show edit update destroy ]
+  
+  allow_unauthenticated_access only: %i[index show]
 
   # GET /departments or /departments.json
   def index

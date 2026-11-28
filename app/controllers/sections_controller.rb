@@ -4,6 +4,8 @@ class SectionsController < ApplicationController
 
   before_action :set_section, only: %i[ show edit update destroy ]
 
+  allow_unauthenticated_access only: %i[index show]
+  
   def students
     @section = Section.find(params[:id])
     @students = @section.students

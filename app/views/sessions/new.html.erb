@@ -1,0 +1,32 @@
+<h1 class="mb-4">Login</h1>
+
+<% if flash[:alert] %>
+  <div class="alert alert-danger"><%= flash[:alert] %></div>
+<% end %>
+<% if flash[:notice] %>
+  <div class="alert alert-success"><%= flash[:notice] %></div>
+<% end %>
+
+<div class="card">
+  <div class="card-body">
+    <%= form_with url: session_path do |form| %>
+      <div class="mb-3">
+        <%= form.label :email_address, "Email", class: "form-label" %>
+        <%= form.email_field :email_address, required: true, autofocus: true,
+              autocomplete: "username", value: params[:email_address],
+              class: "form-control" %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :password, "Password", class: "form-label" %>
+        <%= form.password_field :password, required: true,
+              autocomplete: "current-password", maxlength: 72,
+              class: "form-control" %>
+      </div>
+
+      <%= form.submit "Sign in", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>
+
+<%= link_to "Forgot password?", new_password_path, class: "btn btn-secondary btn-sm mt-3" %>

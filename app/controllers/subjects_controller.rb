@@ -4,6 +4,8 @@ class SubjectsController < ApplicationController
 
   before_action :set_subject, only: %i[ show edit update destroy ]
 
+  allow_unauthenticated_access only: %i[index show]
+  
   # GET /subjects or /subjects.json
   def index
     @pagy, @subjects = pagy(:offset, Subject.order(:name), limit: 10)

@@ -4,6 +4,8 @@ class StudentsController < ApplicationController
 
   before_action :set_student, only: %i[ show edit update destroy ]
 
+  allow_unauthenticated_access only: %i[index show]
+  
   # GET /students or /students.json
   def index
     @pagy, @students = pagy(:offset, Student.order(:name), limit: 10)

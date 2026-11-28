@@ -3,6 +3,8 @@ class LaboratoriesController < ApplicationController
   add_breadcrumb "Laboratories", :laboratories_path
   before_action :set_laboratory, only: %i[ show edit update destroy ]
 
+  allow_unauthenticated_access only: %i[index show]
+  
   # GET /laboratories or /laboratories.json
   def index
     @pagy, @laboratories = pagy(:offset, Laboratory.order(:name), limit: 10)

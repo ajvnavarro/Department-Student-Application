@@ -3,6 +3,8 @@ class ClasslistsController < ApplicationController
   add_breadcrumb "Classlists", :classlists_path
   before_action :set_classlist, only: %i[ show edit update destroy ]
 
+  allow_unauthenticated_access only: %i[index show]
+  
   # GET /classlists or /classlists.json
   def index
     @pagy, @classlists = pagy(:offset, Classlist.order(:id), limit: 10)

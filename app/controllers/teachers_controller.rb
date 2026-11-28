@@ -3,6 +3,8 @@ class TeachersController < ApplicationController
   add_breadcrumb "Teachers", :teachers_path
   before_action :set_teacher, only: %i[ show edit update destroy ]
 
+  allow_unauthenticated_access only: %i[index show]
+  
   # GET /teachers or /teachers.json
   def index
     @pagy, @teachers = pagy(:offset, Teacher.order(:name), limit: 10)
