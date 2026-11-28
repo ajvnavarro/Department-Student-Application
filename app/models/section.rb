@@ -16,4 +16,8 @@ class Section < ApplicationRecord
   def self.ransackable_associations(_auth_object = nil)
     []
   end
+  validates :name, presence: true
+  validates :room, presence: true
+  validates :timeslot, presence: true
+
 end

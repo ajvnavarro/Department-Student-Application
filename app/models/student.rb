@@ -12,5 +12,10 @@ class Student < ApplicationRecord
   def self.ransackable_associations(_auth_object = nil)
     []
   end
+
+  validates :name, presence: true, length: { maximum: 100 }
+  validates :program, presence: true
+  validates :year_level, presence: true,
+            numericality: { only_integer: true, greater_than: 1, less_than_or_equal_to: 5 }
   
 end

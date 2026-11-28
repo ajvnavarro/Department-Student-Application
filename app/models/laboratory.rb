@@ -10,5 +10,7 @@ class Laboratory < ApplicationRecord
   def self.ransackable_associations(_auth_object = nil)
       []
   end
+  validates :name, presence: true
+  validates :location, presence: true
   
 end

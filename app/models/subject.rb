@@ -31,4 +31,6 @@ class Subject < ApplicationRecord
           )
         end
     end
+
+    validates :name, presence: true
 end

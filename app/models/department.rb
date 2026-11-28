@@ -13,4 +13,6 @@ class Department < ApplicationRecord
         []
     end
 
+    validates :name, presence: true, uniqueness: { case_sensitive: false }
+    validates :location, presence: true
 end

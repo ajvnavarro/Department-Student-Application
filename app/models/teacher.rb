@@ -14,4 +14,9 @@ class Teacher < ApplicationRecord
     []
   end
   
+    validates :name, presence: true, uniqueness: { case_sensitive: false }
+    validates :email, presence: true, uniqueness: true,
+            format: { with: URI::MailTo::EMAIL_REGEXP }
+    validates :specialization, presence: true
+
 end
